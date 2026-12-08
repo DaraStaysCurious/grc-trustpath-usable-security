@@ -12,7 +12,7 @@ This document synthesizes the SOC 2 readiness assessment, NIST CSF mapping, and 
 | MFA not enforced | SOC 2 (Security), NIST CSF (PR.AA) | Technical only — no behavioral driver identified, straightforward to remediate |
 | Broad role permissions | SOC 2 (Security), NIST CSF (PR.AA) | Technical: access model too coarse. Behavioral: broad access removes a natural checkpoint that would otherwise slow down the override pattern above |
 | No disaster recovery testing | SOC 2 (Availability), NIST CSF (RC.RP) | Technical only |
-| No subprocessor/supply chain risk process | SOC 2 (Security), NIST CSF (ID.SC) | Technical, with a credibility dimension given TrustPath's own business model |
+| No subprocessor/supply chain risk process | SOC 2 (Security), NIST CSF (GV.SC) | Technical, with a credibility dimension given TrustPath's own business model |
 | No data retention/deletion schedule | SOC 2 (Confidentiality), NIST CSF (PR.DS) | Technical only |
 | Monitoring queue deprioritized under new-assessment volume | Human Risk | Behavioral, not visible in either framework assessment — this is the kind of gap that only shows up when you look at actual workflow behavior rather than control documentation |
 

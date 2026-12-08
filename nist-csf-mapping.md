@@ -18,6 +18,7 @@ Same system scope as the SOC 2 assessment: TrustPath's production application, e
 | GV.RM - Risk Management Strategy | Risk decisions made ad hoc by engineering/leadership | No documented risk management strategy or risk appetite statement |
 | GV.RR - Roles, Responsibilities, Authorities | Roles exist informally (security lead, engineering lead) | No RACI or formal accountability matrix for security decisions |
 | GV.PO - Policy | Some internal policies exist | Not centralized, versioned, or regularly reviewed |
+| GV.SC - Cybersecurity Supply Chain Risk Management | Subprocessor list exists | No formal supply chain risk assessment process (echoes the SOC 2 gap - notable given TrustPath's own product is supply chain/vendor risk management) |
 
 ### IDENTIFY (ID)
 
@@ -25,7 +26,6 @@ Same system scope as the SOC 2 assessment: TrustPath's production application, e
 |---|---|---|
 | ID.AM - Asset Management | Cloud infrastructure inventory exists informally | No formal, maintained asset inventory |
 | ID.RA - Risk Assessment | This document and the SOC 2 assessment are the first formal risk assessments | No recurring risk assessment cadence established |
-| ID.SC - Supply Chain Risk Management | Subprocessor list exists | No formal supply chain risk assessment process (echoes the SOC 2 gap - notable given TrustPath's own product is supply chain/vendor risk management) |
 
 ### PROTECT (PR)
 
@@ -61,7 +61,7 @@ Same system scope as the SOC 2 assessment: TrustPath's production application, e
 
 Several gaps surface independently in both the SOC 2 assessment and this NIST CSF mapping — MFA enforcement, access permission granularity, disaster recovery testing, and subprocessor/supply chain risk assessment chief among them. When a gap shows up under two different framework lenses, that's a strong signal it's a genuine structural weakness rather than an artifact of one framework's specific requirements - these should be treated as the highest-confidence remediation priorities.
 
-The supply chain risk management gap (ID.SC) is particularly notable given TrustPath's business model: a vendor risk management platform that hasn't formalized its own vendor/subprocessor risk process is a credibility risk as much as a compliance one.
+The supply chain risk management gap (GV.SC) is particularly notable given TrustPath's business model: a vendor risk management platform that hasn't formalized its own vendor/subprocessor risk process is a credibility risk as much as a compliance one.
 
 ## Next Steps
 
