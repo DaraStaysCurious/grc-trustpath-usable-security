@@ -12,7 +12,7 @@ It is a modeled scenario. The vendor (Northbeam Payroll), its evidence and the d
 
 ## Why This Project Is Different
 
-The other assessments in this portfolio apply a human-factors lens as a layer on top of a standard framework review. This one doesn't. TrustPath gives human risk its own dedicated assessment — [`human-risk-assessment.md`](./human-risk-assessment.md) — built using UX research methods (user journey mapping, failure mode analysis, behavioral observation) applied directly to security control design, not bolted on afterward.
+The other assessments in this portfolio apply a human-factors lens as a layer on top of a standard framework review. This one doesn't. TrustPath gives human risk its own dedicated assessment — [`human-risk-assessment.md`](./human-risk-assessment.md) — built using UX research methods (user journey mapping, failure mode analysis, modeled behavioral analysis) applied directly to security control design, not bolted on afterward.
 
 ## The Core Tension
 
@@ -31,7 +31,7 @@ TrustPath's users — security and procurement teams — operate under significa
 | [`company-profile.md`](./company-profile.md) | TrustPath's fictional company background, user base, and operating environment |
 | [`soc2-readiness-assessment.md`](./soc2-readiness-assessment.md) | SOC 2 Type II gap analysis across the Trust Services Criteria |
 | [`nist-csf-mapping.md`](./nist-csf-mapping.md) | Function-by-function NIST CSF mapping |
-| [`human-risk-assessment.md`](./human-risk-assessment.md) | User journey mapping, failure mode analysis, and behavioral observation of workaround-driving pressure points |
+| [`human-risk-assessment.md`](./human-risk-assessment.md) | User journey mapping, failure mode analysis, and modeled behavioral analysis of workaround-driving pressure points |
 | [`findings-and-recommendations.md`](./findings-and-recommendations.md) | Synthesized findings connecting technical gaps to human-risk findings, with prioritized remediation |
 
 ## Methodology Note

@@ -4,7 +4,7 @@
 
 Standard compliance assessments (SOC 2, NIST CSF) evaluate whether the right controls exist on paper. This document asks a different question: how do TrustPath's actual users behave around those controls when they're under pressure - and where does that behavior create risk the framework mappings can't see?
 
-This assessment applies UX research methods - user journey mapping, failure mode analysis, and behavioral observation - directly to security control design. The underlying thesis, carried across this entire portfolio: unsafe or non-compliant behavior is a system design failure, not a human failure. If a control gets bypassed, the question isn't "why did the user do that" - it's "what did the system make easiest to do."
+This assessment applies UX research methods - user journey mapping, failure mode analysis, and modeled behavioral analysis - directly to security control design. The underlying thesis, carried across this entire portfolio: unsafe or non-compliant behavior is a system design failure, not a human failure. If a control gets bypassed, the question isn't "why did the user do that" - it's "what did the system make easiest to do."
 
 ## Who We're Assessing
 
@@ -45,7 +45,7 @@ Approved vendors enter a monitoring queue for periodic reassessment. In practice
 | Escalation avoidance | Escalation adds delay analyst is being measured against | Vendors that should be escalated are approved instead | Throughput metrics implicitly reward approval speed over escalation |
 | Monitoring queue neglect | New assessment volume competes for the same analyst time | Previously approved vendors go unreviewed past their monitoring cadence | No workload separation between new assessments and ongoing monitoring |
 
-## Behavioral Observation: Why the Override Is the Riskiest Point
+## Modeled Behavioral Analysis: Why the Override Is the Riskiest Point
 
 The score override deserves particular attention because it's where the platform's design most directly enables the behavior the SOC 2 assessment already flagged as a gap. Consider the incentive structure an analyst faces in Stage 3, under a procurement deadline:
 
