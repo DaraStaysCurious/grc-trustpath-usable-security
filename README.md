@@ -4,6 +4,12 @@
 
 TrustPath is a fictional B2B SaaS vendor risk management platform — the kind of tool security and procurement teams use to assess, score, and monitor their third-party vendors. This project is a compliance and human-risk assessment of TrustPath's SOC 2 and NIST CSF posture, conducted from the perspective of a GRC analyst brought in to evaluate both the technical control environment and the human behavior that environment produces.
 
+## Live Demo: Approve This Vendor
+
+**[Try the simulator](https://darasecures.cloud/grc-trustpath-usable-security/)**: make the same vendor decision twice, first with a one-click score override, then with a required reason and a second reviewer.
+
+It is a modeled scenario. The vendor (Northbeam Payroll), its evidence and the deadline are invented to illustrate the override finding in [`human-risk-assessment.md`](./human-risk-assessment.md). It is not based on observed users, and nothing typed into it is saved or sent. Built with an AI assistant.
+
 ## Why This Project Is Different
 
 The other assessments in this portfolio apply a human-factors lens as a layer on top of a standard framework review. This one doesn't. TrustPath gives human risk its own dedicated assessment — [`human-risk-assessment.md`](./human-risk-assessment.md) — built using UX research methods (user journey mapping, failure mode analysis, behavioral observation) applied directly to security control design, not bolted on afterward.

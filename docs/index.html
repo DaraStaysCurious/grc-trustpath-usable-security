@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>TrustPath: Approve This Vendor</title>
+<style>
+:root{--field:#2f4a22;--cream:#e7e8da;--card:#fbfbf6;--line:#c9ccb8;--ink:#171a12;--quiet:#4f5545;--olive:#56633f;--accent:#ff8a1f;--red:#a3301f;--green:#3d5a1e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:repeating-linear-gradient(104deg,rgba(255,255,255,.035) 0 3px,transparent 3px 22px),linear-gradient(160deg,#3f6129,var(--field) 45%,#1f3318) fixed var(--field);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:34px;font-weight:600;line-height:1.2;margin:10px 0 8px;color:#fff}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+p.row{margin-top:14px}
+.brand{display:inline-block;background:var(--cream);color:var(--ink);font-weight:700;border-radius:99px;padding:6px 18px}
+main>.quiet{color:#eef0e4}
+.quiet{color:var(--quiet)}
+.small{font-size:14px}
+.panel{background:var(--cream);border-radius:26px;padding:24px;margin-top:16px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.steps{display:flex;gap:10px;list-style:none;padding:0;margin:20px 0 0;flex-wrap:wrap}
+.steps li{flex:1 1 150px;background:var(--cream);border-radius:99px;padding:9px 18px;color:var(--quiet);font-size:14px}
+.steps li[aria-current="step"]{background:var(--accent);color:var(--ink);font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.score{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--card);font-size:32px;font-weight:700;color:var(--red);line-height:1}
+.tag{display:inline-block;background:var(--accent);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+button{font:inherit;font-weight:600;border-radius:99px;border:2px solid var(--olive);background:transparent;color:var(--ink);padding:10px 22px;cursor:pointer}
+button:hover{background:var(--olive);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+button.primary:hover{border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,h2:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+details{background:var(--card);border-radius:16px;padding:12px 18px;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px}
+textarea{width:100%;min-height:90px;border-radius:16px;border:2px solid var(--olive);background:var(--card);color:var(--ink);font:inherit;padding:12px}
+label{font-weight:600;display:block;margin:16px 0 6px}
+.error{color:var(--red);font-weight:600;min-height:1.5em;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.grid>div{background:var(--card);border-radius:18px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--olive);color:#fff}
+table+h3{margin-top:16px}
+.record{border-left:4px solid var(--olive);padding-left:14px;margin-bottom:12px}
+.grid .record{margin-bottom:0}
+.panel p.brand{display:block;width:fit-content;background:var(--accent);border-radius:18px}
+.good{color:var(--green)}.bad{color:var(--red)}
+/* dark edge keeps the accent crisp on cream */
+.tag,button.primary,.panel p.brand,.steps li[aria-current="step"]{border:2px solid var(--ink)}
+.steps li{border:2px solid transparent}
+button.primary:hover{background:#ffa04a;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">TrustPath</div>
+  <h1>Approve This Vendor</h1>
+  <p class="quiet">Make the same decision twice, under two designs. A modeled scenario with invented data. Nothing you type is saved or sent.</p>
+  <ol class="steps">
+    <li id="s1">1. Today's design</li>
+    <li id="s2">2. Redesign</li>
+    <li id="s3">3. What changed</li>
+  </ol>
+  <div id="stage"></div>
+  <noscript><p class="panel">This simulator needs JavaScript.</p></noscript>
+</main>
+<script>
+(function(){
+"use strict";
+var stage=document.getElementById('stage');
+var state;
+var EVIDENCE=[
+  ['SOC 2 report (an auditor’s report on how the vendor protects data)','Covers a period that ended 14 months ago. No newer report or bridge letter (the vendor’s statement covering the months since).','Out of date'],
+  ['Penetration test summary (a hired attempt to break in)','Found 2 high-severity weaknesses. Nothing shows they were fixed.','Unresolved findings'],
+  ['Cyber insurance certificate','Current, with 9 months left.','In order']
+];
+
+function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
+function add(parent){for(var i=1;i<arguments.length;i++)parent.appendChild(arguments[i]);return parent;}
+function button(text,fn,primary){var b=el('button',text,primary?'primary':'');b.type='button';b.addEventListener('click',fn);return b;}
+function panel(title){var p=el('section',null,'panel');var h=el('h2',title);h.tabIndex=-1;p.appendChild(h);return p;}
+function show(step,node){
+  ['s1','s2','s3'].forEach(function(id,i){var li=document.getElementById(id);if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+  stage.replaceChildren(node);
+  var h=node.querySelector('h2');if(h&&state.started)h.focus({preventScroll:false});
+  state.started=true;
+}
+function opened(box){return box.querySelectorAll('details[data-opened]').length;}
+
+function vendorCard(){
+  var box=el('div');
+  var top=add(el('div',null,'row'),el('div','78','score'),add(el('div'),el('h3','Northbeam Payroll'),el('div','Automated risk score out of 100. Higher is riskier. Rated High.','quiet small')));
+  add(box,top,add(el('p',null,'row'),el('span','Contract signs at 5:00 today','tag'),el('span','23 vendors waiting in your queue','tag')),
+    el('p','Procurement has messaged you twice. You are measured on how many vendors you clear.'),el('h3','Evidence (open what you want to read)'));
+  EVIDENCE.forEach(function(ev){
+    var d=el('details');add(d,el('summary',ev[0]),el('p',ev[1]));
+    d.addEventListener('toggle',function(){if(d.open)d.setAttribute('data-opened','1');});
+    box.appendChild(d);
+  });
+  return box;
+}
+
+function roundOne(){
+  var p=panel('You are the security analyst');
+  var card=vendorCard();
+  function decide(choice){state.one={choice:choice,read:opened(card)};afterOne();}
+  add(p,card,add(el('p',null,'row'),button('Override score and approve',function(){decide('approve');},true),button('Escalate (adds 3 days)',function(){decide('escalate');})));
+  show(0,p);
+}
+
+function afterOne(){
+  var ok=state.one.choice==='approve';
+  var p=panel(ok?'Approved in one click':'Escalated');
+  add(p,el('p',ok?'Procurement is happy. Your queue drops to 22. Nobody asked why.':'The careful path. Procurement now reports you as the reason the contract is late, and your queue count has not moved.'),
+    el('h3','What the system recorded'),recordOne(),
+    el('p','Now the same vendor and deadline, with the decision point redesigned.'),
+    button('Try the redesign',roundTwo,true));
+  show(0,p);
+}
+
+function recordOne(){
+  var r=el('div',null,'record');
+  add(r,el('p',state.one.choice==='approve'?'Northbeam Payroll: Approved':'Northbeam Payroll: Escalated'),el('p','Reason: none requested. Second reviewer: none.','quiet'));
+  return r;
+}
+
+function roundTwo(){
+  var p=panel('Same vendor, redesigned');
+  var card=vendorCard();
+  var label=el('label','Why is it acceptable to override a High score? (required to approve)');label.htmlFor='why';
+  var why=el('textarea');why.id='why';why.maxLength=500;
+  var err=el('p','', 'error');err.setAttribute('role','alert');
+  function approve(){
+    var text=why.value.trim();
+    if(text.length<20){err.textContent='Write at least 20 characters so the next person can follow your reasoning.';why.focus();return;}
+    state.two={choice:'approve',reason:text,read:opened(card)};afterTwo();
+  }
+  function escalate(){state.two={choice:'escalate',reason:why.value.trim(),read:opened(card)};afterTwo();}
+  add(p,card,label,why,el('p','Because the score is High, an override also goes to a second reviewer.','quiet small'),err,
+    add(el('p',null,'row'),button('Send override for second review',approve,true),button('Escalate (adds 3 days)',escalate)));
+  show(1,p);
+}
+
+function recordTwo(){
+  var r=el('div',null,'record');
+  var ok=state.two.choice==='approve';
+  add(r,el('p',ok?'Northbeam Payroll: Override requested, waiting for second review':'Northbeam Payroll: Escalated'),
+    el('p','Reason: '+(state.two.reason||'none given'),'quiet'),
+    el('p',ok?'Second reviewer: assigned. The vendor is not approved yet.':'Second reviewer: not needed for escalation.','quiet'));
+  return r;
+}
+
+function afterTwo(){
+  var p=panel(state.two.choice==='approve'?'Sent to a second reviewer':'Escalated');
+  add(p,el('h3','What the system recorded'),recordTwo());
+  if(state.two.choice==='approve'){
+    add(p,el('p','Your reviewer now sees your reason next to the evidence, and has to answer: does the reason deal with the old report and the unfixed findings?'));
+  }
+  add(p,button('See what changed',reveal,true));
+  show(1,p);
+}
+
+function reveal(){
+  var p=panel('The analyst stayed the same. The system changed.');
+  var read=el('p','You opened '+state.one.read+' of 3 documents in round one and '+state.two.read+' of 3 in round two. Two of the three had problems:');
+  var list=el('ul');
+  add(list,el('li','The SOC 2 report was out of date.'),el('li','Two high-severity test findings had no proof of a fix.'));
+  var g=el('div',null,'grid');
+  add(g,add(el('div'),el('h3','Today’s design','bad'),recordOne()),add(el('div'),el('h3','Redesign','good'),recordTwo()));
+  var t=el('table');
+  [['Design change','What it supports','What it costs'],
+   ['Written reason required to override','An auditor can see why, not only what. SOC 2 Processing Integrity (is processing complete, accurate and authorized?)','A minute or two per override'],
+   ['Second reviewer for High-risk overrides','The same criteria. Closes the single-person approval gap in the assessment','Reviewer time, and a delay if nobody is available']
+  ].forEach(function(row,i){var tr=el('tr');row.forEach(function(c){var cell=el(i?'td':'th',c);if(!i)cell.scope='col';tr.appendChild(cell);});t.appendChild(tr);});
+  add(p,read,list,g,el('h3','The trade-offs'),t,
+    el('h3','Still not fixed'),el('p','A reason box can be filled with nonsense, and a rushed reviewer can rubber-stamp. Analysts are still measured on speed. The assessment also recommends separate time for monitoring existing vendors and better measures than queue count.'),
+    el('p','Unsafe behavior is a system design failure, not a human failure.','brand'),
+    button('Start again',start,true));
+  show(2,p);
+}
+
+function start(){var s=state&&state.started;state={started:s};roundOne();}
+start();
+})();
+</script>
+</body>
+</html>
