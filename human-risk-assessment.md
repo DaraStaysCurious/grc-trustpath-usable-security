@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Standard compliance assessments (SOC 2, NIST CSF) evaluate whether the right controls exist on paper. This document asks a different question: how do TrustPath's actual users behave around those controls when they're under pressure - and where does that behavior create risk the framework mappings can't see?
+Standard compliance assessments (SOC 2, NIST CSF) evaluate whether the right controls exist on paper. This document asks a different question: how are TrustPath's users likely to behave around those controls when they're under pressure - and where does that behavior create risk the framework mappings can't see?
 
 This assessment applies UX research methods - user journey mapping, failure mode analysis, and modeled behavioral analysis - directly to security control design. The underlying thesis, carried across this entire portfolio: unsafe or non-compliant behavior is a system design failure, not a human failure. If a control gets bypassed, the question isn't "why did the user do that" - it's "what did the system make easiest to do."
 
